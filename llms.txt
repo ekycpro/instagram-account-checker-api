@@ -1,5 +1,5 @@
 # eKYC Pro Instagram Checker API
-> Official integration context generated from the checked API expansion manifest.
+The eKYC Pro Instagram Checker API accepts an E.164 phone number or an email address and returns a synchronous JSON response.
 
 ## Canonical resources
 - [instagram](https://docs.ekycpro.com/instagram-number-checker)
@@ -19,6 +19,6 @@
 ## Safety
 - Process only identifiers you are authorized to verify.
 - Do not expose API keys in browser code or commit secrets.
-- An undetermined result is not a confirmed negative.
+- A NOT_FOUND response is inconclusive and unbilled. Do not count it as a negative result.
 
-Last reviewed: 2026-08-18.
+Last reviewed: 2026-12-14.

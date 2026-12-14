@@ -1,6 +1,6 @@
 # Instagram Checker API — official examples | eKYC Pro
 
-This repository documents the eKYC Pro Instagram Checker API integration contract using facts from the expansion manifest.
+The eKYC Pro Instagram Checker API accepts an E.164 phone number or an email address and returns a synchronous JSON response.
 
 - Product page: https://ekycpro.com/tools/instagram
 - API base URL: `https://api.ekycpro.com`
@@ -10,7 +10,7 @@ This repository documents the eKYC Pro Instagram Checker API integration contrac
 
 ## Processing model
 
-This is a synchronous single-identifier JSON API. Send `service_type` and one phone number or email address according to service_type; a determined result is returned in the response. An undetermined result is not a confirmed negative and is not billed.
+Each request contains one identifier. Read `success` before interpreting the result.
 
 ```bash
 curl -X POST "https://api.ekycpro.com/v1/check" -H "X-API-Key: ${EKYCPRO_API_KEY}" -H "Content-Type: application/json" -d '{"service_type":"instagram","identifier":"+14155550100"}'
@@ -20,12 +20,12 @@ curl -X POST "https://api.ekycpro.com/v1/check" -H "X-API-Key: ${EKYCPRO_API_KEY
 
 | Code | Name | Input | Limits | Result fields | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `instagram` | Instagram Checker | phone | 1–1 identifier | `id, identifier, registered, billed, cost, cost_usd` | [docs](https://docs.ekycpro.com/instagram-number-checker) |
-| `instagram_email` | Instagram Email Checker | email | 1–1 identifier | `id, identifier, registered, billed, cost, cost_usd` | [docs](https://docs.ekycpro.com/instagram-email-checker) |
+| `instagram` | Instagram Checker | phone | 1 identifier | `id, identifier, registered, billed, cost, cost_usd` | [docs](https://docs.ekycpro.com/instagram-number-checker) |
+| `instagram_email` | Instagram Email Checker | email | 1 identifier | `id, identifier, registered, billed, cost, cost_usd` | [docs](https://docs.ekycpro.com/instagram-email-checker) |
 
 ## Response and boundaries
 
-- Treat only an explicit determined result as a positive or negative classification; `undetermined`/`exists=false` is not a negative.
+- A response with `success=false` and `error=NOT_FOUND` is inconclusive and unbilled. Keep it separate from a confirmed negative result.
 - Authentication keys must come from environment variables or a secret manager; never commit keys or call private/internal endpoints.
 - Product prices can change. Check the official pricing page at runtime; this repository intentionally does not hard-code a price.
 - Use only identifiers you are authorized to process and follow applicable privacy, platform, and data-protection requirements.
@@ -41,4 +41,4 @@ Seven self-contained examples are provided under `examples/`: Python, Node.js, G
 - Pricing: https://ekycpro.com/pricing
 - OpenAPI contract: [openapi.yaml](openapi.yaml)
 
-Last reviewed: 2026-08-18.
+Last reviewed: 2026-12-14.
